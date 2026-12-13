@@ -497,6 +497,12 @@
     const COMPLETION_PHRASE =
       "the consultation is now complete";
 
+    // Prewritten lines shown in the chat box as soon as the page loads.
+    const OPENING_LINES = [
+      "What brings you to Eezy Clinic today?",
+      "Please describe only one thing that you are unwell today . Any issues that are complex and is more than one complaint please kindly attend your nearest physical clinical provider."
+    ];
+
     let sending = false;
     let savingConsultation = false;
     let noticeShown = false;
@@ -520,6 +526,10 @@
       scrollToLatest();
 
       return span;
+    }
+
+    for (const text of OPENING_LINES) {
+      line("Bot", text);
     }
 
     function setSaveStatus(text) {
